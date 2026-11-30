@@ -1,0 +1,10 @@
+Projeto Aplicado I - AV 04: Finalização da Construção do MVP e Geração do Executável
+Grupo: Otávio Modolon Neto, Thiago Neves Gomes, Lucas Antunes Severino
+
+Repositório GitHub (entregas AV 01 a AV 04):
+https://github.com/ModolOff/Projeto-Aplicado-I---AV2---Modelagem-e-Estruturacao-do-Banco-de-Dados
+
+Arquivos desta entrega no repositório: 07_gerador_certificado.py, 08_mvp_final_manual.md, build_exe.bat,
+planilhas_teste/, resultados_testes/, imagens/
+Execução no VS Code: python 07_gerador_certificado.py
+Executável: dois cliques em build_exe.bat gera executavel\Schulz_Calibracao.exe

@@ -1,0 +1,44 @@
+RELATÓRIO DE IMPORTAÇÃO
+Planilha: planilha_entrada_exemplo.xlsx
+Data: 29/11/2026 14:34:51
+
+Aba             Lidas  Gravadas  Já cadastradas  Recusadas
+tecnicos            7         0               6          1
+equipamentos        6         0               5          1
+medicoes           22         0               0         22
+
+Correções de higienização aplicadas:
+    54  marcador de ausência convertido em nulo
+    31  código com pontuação padronizado
+    18  data convertida para AAAA-MM-DD
+    15  nomenclatura de característica padronizada
+    12  número de certificado padronizado
+     9  número com vírgula decimal convertido
+     8  data do Excel convertida para AAAA-MM-DD
+     1  caracteres inválidos ou espaços extras removidos
+
+Linhas recusadas:
+  tecnicos, linha 9: nome do técnico é obrigatório
+  equipamentos, linha 7: campo obrigatório sem valor: código do equipamento
+  medicoes, linha 2: medição PLANICIDADE_REF #1 de 13/08/2026 10:15 já está gravada (registro duplicado)
+  medicoes, linha 3: medição PLANICIDADE_REF #2 de 13/08/2026 10:15 já está gravada (registro duplicado)
+  medicoes, linha 4: medição POSICAO_FURO_1 #1 de 13/08/2026 10:15 já está gravada (registro duplicado)
+  medicoes, linha 5: medição POSICAO_FURO_1 #2 de 13/08/2026 10:15 já está gravada (registro duplicado)
+  medicoes, linha 6: medição POSICAO_FURO_2 #1 de 13/08/2026 10:15 já está gravada (registro duplicado)
+  medicoes, linha 7: medição POSICAO_FURO_2 #2 de 13/08/2026 10:15 já está gravada (registro duplicado)
+  medicoes, linha 8: medição DIAMETRO_FURO_1 #1 de 13/08/2026 10:15 já está gravada (registro duplicado)
+  medicoes, linha 9: medição DIAMETRO_FURO_1 #2 de 13/08/2026 10:15 já está gravada (registro duplicado)
+  medicoes, linha 10: medição DISTANCIA_A_B #1 de 13/08/2026 10:15 já está gravada (registro duplicado)
+  medicoes, linha 11: medição DISTANCIA_A_B #2 de 13/08/2026 10:15 já está gravada (registro duplicado)
+  medicoes, linha 12: medição DIAMETRO_PASSA #1 de 14/08/2026 14:30 já está gravada (registro duplicado)
+  medicoes, linha 13: medição DIAMETRO_PASSA #2 de 14/08/2026 14:30 já está gravada (registro duplicado)
+  medicoes, linha 14: medição DIAMETRO_NAO_PASSA #1 de 14/08/2026 14:30 já está gravada (registro duplicado)
+  medicoes, linha 15: medição DIAMETRO_NAO_PASSA #2 de 14/08/2026 14:30 já está gravada (registro duplicado)
+  medicoes, linha 16: medição COMPRIMENTO_UTIL #1 de 14/08/2026 14:30 já está gravada (registro duplicado)
+  medicoes, linha 17: medição COMPRIMENTO_UTIL #2 de 14/08/2026 14:30 já está gravada (registro duplicado)
+  medicoes, linha 18: padrão 500020 vencido em 2026-06-30; medição de 2026-08-20 bloqueada
+  medicoes, linha 19: medição POSICAO_FURO_2 #1 de 13/08/2026 10:15 já está gravada (registro duplicado)
+  medicoes, linha 20: campo obrigatório sem valor: valor medido
+  medicoes, linha 21: instrumento 9999999 não cadastrado na aba Equipamentos
+  medicoes, linha 22: tolerância inferior (0.02) maior que a superior (-0.02)
+  medicoes, linha 23: campo obrigatório sem valor: data de execução

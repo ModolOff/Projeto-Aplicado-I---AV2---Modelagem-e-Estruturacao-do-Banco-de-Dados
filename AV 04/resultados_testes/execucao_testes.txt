@@ -1,0 +1,95 @@
+### CT01 + CT02 + CT03: criar banco novo e importar a planilha de entrada
+> python 07_gerador_certificado.py --novo-banco --importar planilhas_teste/planilha_entrada_exemplo.xlsx --listar
+Banco criado: teste.db
+RELATÓRIO DE IMPORTAÇÃO
+Planilha: planilha_entrada_exemplo.xlsx
+Data: 29/11/2026 14:34:49
+
+Aba             Lidas  Gravadas  Já cadastradas  Recusadas
+tecnicos            7         5               1          1
+equipamentos        6         4               1          1
+medicoes           22        16               0          6
+
+Correções de higienização aplicadas:
+    54  marcador de ausência convertido em nulo
+    31  código com pontuação padronizado
+    18  data convertida para AAAA-MM-DD
+    15  nomenclatura de característica padronizada
+    12  número de certificado padronizado
+     9  número com vírgula decimal convertido
+     8  data do Excel convertida para AAAA-MM-DD
+     1  caracteres inválidos ou espaços extras removidos
+
+Linhas recusadas:
+  tecnicos, linha 9: nome do técnico é obrigatório
+  equipamentos, linha 7: campo obrigatório sem valor: código do equipamento
+  medicoes, linha 18: padrão 500020 vencido em 2026-06-30; medição de 2026-08-20 bloqueada
+  medicoes, linha 19: medição POSICAO_FURO_2 #1 de 13/08/2026 10:15 já está gravada (registro duplicado)
+  medicoes, linha 20: campo obrigatório sem valor: valor medido
+  medicoes, linha 21: instrumento 9999999 não cadastrado na aba Equipamentos
+  medicoes, linha 22: tolerância inferior (0.02) maior que a superior (-0.02)
+  medicoes, linha 23: campo obrigatório sem valor: data de execução
+
+Código    TAG        Instrumento                Execução          Med. Repr.  Situação   Certificado
+7031208   703.1208   Dispositivo de controle    13/08/2026 10:15    10     2  REPROVADO  00091/2026
+7031377   703.1377   Calibrador tampão de furo  14/08/2026 14:30     6     0  APROVADO   a emitir
+
+### CT04: emitir certificado do instrumento 7031208 (13/08/2026)
+> python 07_gerador_certificado.py --emitir 7031208 2026-08-13
+Certificado nº 00091/2026
+Instrumento: Dispositivo de controle | código 7031208 | TAG 703.1208
+Executado em 13/08/2026 10:15 por José Alcides Rosa Junior
+Padrão: Máquina de medição por coordenadas (500011), válido até 31/08/2026
+Medições: 10 | aprovadas: 8 | reprovadas: 2
+  REPROVADA: POSICAO_FURO_2 #1 medido 0.1146, limites 0.000 a 0.100
+  REPROVADA: POSICAO_FURO_2 #2 medido 0.1139, limites 0.000 a 0.100
+RESULTADO DA CALIBRAÇÃO: REPROVADO
+Arquivo: resultados_testes/Certificado_00091-2026_7031208.pdf
+
+### CT05: emitir certificado do instrumento 7031377 (14/08/2026)
+> python 07_gerador_certificado.py --emitir 7031377 2026-08-14
+Certificado nº 00092/2026
+Instrumento: Calibrador tampão de furo | código 7031377 | TAG 703.1377
+Executado em 14/08/2026 14:30 por Marina Kuster
+Padrão: Máquina de medição por coordenadas (500011), válido até 31/08/2026
+Medições: 6 | aprovadas: 6 | reprovadas: 0
+RESULTADO DA CALIBRAÇÃO: APROVADO
+Arquivo: resultados_testes/Certificado_00092-2026_7031377.pdf
+
+### CT08: importar de novo a mesma planilha
+> python 07_gerador_certificado.py --importar planilhas_teste/planilha_entrada_exemplo.xlsx
+RELATÓRIO DE IMPORTAÇÃO
+Planilha: planilha_entrada_exemplo.xlsx
+Data: 29/11/2026 14:34:51
+
+Aba             Lidas  Gravadas  Já cadastradas  Recusadas
+tecnicos            7         0               6          1
+equipamentos        6         0               5          1
+medicoes           22         0               0         22
+
+Correções de higienização aplicadas:
+    54  marcador de ausência convertido em nulo
+    31  código com pontuação padronizado
+### CT09: arquivo que não é planilha
+> python 07_gerador_certificado.py --importar 06_mvp_parte1.md
+ERRO: 06_mvp_parte1.md não é uma planilha .xlsx válida (salve no Excel como 'Pasta de Trabalho do Excel')
+### CT10: reemitir o certificado 00092/2026
+> python 07_gerador_certificado.py --emitir 7031377 2026-08-14 --listar
+Código    TAG        Instrumento                Execução          Med. Repr.  Situação   Certificado
+7031208   703.1208   Dispositivo de controle    13/08/2026 10:15    10     2  REPROVADO  00091/2026
+7031377   703.1377   Calibrador tampão de furo  14/08/2026 14:30     6     0  APROVADO   00092/2026
+
+Certificado nº 00092/2026
+Instrumento: Calibrador tampão de furo | código 7031377 | TAG 703.1377
+Executado em 14/08/2026 14:30 por Marina Kuster
+Padrão: Máquina de medição por coordenadas (500011), válido até 31/08/2026
+Medições: 6 | aprovadas: 6 | reprovadas: 0
+RESULTADO DA CALIBRAÇÃO: APROVADO
+Arquivo: resultados_testes/Certificado_00092-2026_7031377.pdf
+
+### CT11: planilha sem a aba Medicoes
+> python 07_gerador_certificado.py --importar planilhas_teste/planilha_sem_aba_medicoes.xlsx
+ERRO: a planilha precisa das abas Tecnicos, Equipamentos e Medicoes; faltando: medicoes
+### CT12: calibração inexistente
+> python 07_gerador_certificado.py --emitir 7031208 2026-01-01
+ERRO: nenhuma calibração do instrumento 7031208 em 2026-01-01

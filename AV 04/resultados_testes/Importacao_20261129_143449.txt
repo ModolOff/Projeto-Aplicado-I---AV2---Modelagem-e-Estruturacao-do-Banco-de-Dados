@@ -1,0 +1,28 @@
+RELATÓRIO DE IMPORTAÇÃO
+Planilha: planilha_entrada_exemplo.xlsx
+Data: 29/11/2026 14:34:49
+
+Aba             Lidas  Gravadas  Já cadastradas  Recusadas
+tecnicos            7         5               1          1
+equipamentos        6         4               1          1
+medicoes           22        16               0          6
+
+Correções de higienização aplicadas:
+    54  marcador de ausência convertido em nulo
+    31  código com pontuação padronizado
+    18  data convertida para AAAA-MM-DD
+    15  nomenclatura de característica padronizada
+    12  número de certificado padronizado
+     9  número com vírgula decimal convertido
+     8  data do Excel convertida para AAAA-MM-DD
+     1  caracteres inválidos ou espaços extras removidos
+
+Linhas recusadas:
+  tecnicos, linha 9: nome do técnico é obrigatório
+  equipamentos, linha 7: campo obrigatório sem valor: código do equipamento
+  medicoes, linha 18: padrão 500020 vencido em 2026-06-30; medição de 2026-08-20 bloqueada
+  medicoes, linha 19: medição POSICAO_FURO_2 #1 de 13/08/2026 10:15 já está gravada (registro duplicado)
+  medicoes, linha 20: campo obrigatório sem valor: valor medido
+  medicoes, linha 21: instrumento 9999999 não cadastrado na aba Equipamentos
+  medicoes, linha 22: tolerância inferior (0.02) maior que a superior (-0.02)
+  medicoes, linha 23: campo obrigatório sem valor: data de execução
